@@ -836,6 +836,65 @@ export interface Config {
 
 Source: [`packages/jobs/jobs-local/src/index.ts:31`](../packages/jobs/jobs-local/src/index.ts)
 
+<a id="deepseek-aidsh-llm-codex"></a>
+
+## `@deepseek-ai/dsh-llm-codex`
+
+Requires: `llm`
+
+```ts config-catalog
+/**
+ * Plugin config, validated by the same-named schemastery schema and doubling
+ * as the `llm-codex` settings-section shape. Every field is optional in yml:
+ * a missing override key falls through to the Codex CLI session file at each
+ * request (a request without any token fails with `MISSING_CREDENTIAL`, not
+ * at plugin load).
+ */
+export interface Config {
+  /** Credential reference resolved per request before the session file; defaults to `CODEX_ACCESS_TOKEN`. */
+  apiKeyEnv?: string
+  /** Absolute Codex CLI session-file path; omission uses `$CODEX_HOME/auth.json` or `~/.codex/auth.json`. */
+  authPath?: string
+  /** Endpoint base; falls back to $CODEX_BASE_URL, then the ChatGPT Codex backend. */
+  baseURL?: string
+  /**
+   * Optional Codex-backend `originator` header. Omission sends none.
+   * The harness `User-Agent` from `attributionHeaders()` is always sent.
+   */
+  originator?: string
+  /** Default reasoning effort (default `medium`); `off` omits the wire field. */
+  reasoningEffort?: 'off' | 'low' | 'medium' | 'high'
+  /** Default per-request output cap (default 32,000); a model's own cap and explicit request values win. */
+  maxTokens?: number
+  /** Positive context capacity used when the selected model has no exact value (default 200,000). */
+  defaultContextWindow?: number
+  /** Advisory models shown by discovery consumers; defaults to GPT-5.2 and GPT-5.1 Codex. */
+  models?: CodexCatalogModel[]
+  /** Maximum provider idle time while one stream read is outstanding (default five minutes). */
+  streamIdleTimeoutMs?: number
+  /** Provider-owned model-request retry policy; omission uses normal defaults. */
+  retryPolicy?: RetryPolicyConfig
+}
+
+/** One optional model entry advertised by the Codex adapter. */
+export interface CodexCatalogModel {
+  /** Wire model id accepted by the configured endpoint. */
+  id: string
+  /** Selector label; defaults to {@link id}. */
+  name?: string
+  /** Optional selector detail for deployments with similar model variants. */
+  description?: string
+  /** Known combined request/response context capacity; omitted when deployment metadata is unavailable. */
+  contextWindow?: number
+  /** Per-request output cap for this model; omission falls back to the profile's {@link CodexConnectionOptions.maxTokens}. */
+  maxTokens?: number
+}
+```
+
+Depends on: [`RetryPolicyConfig`](../packages/llm/llm/src/index.ts)
+
+Source: [`packages/llm/llm-codex/src/index.ts:71`](../packages/llm/llm-codex/src/index.ts)
+
 <a id="deepseek-aidsh-llm-deepseek"></a>
 
 ## `@deepseek-ai/dsh-llm-deepseek`
@@ -3130,6 +3189,7 @@ Imported as libraries by other packages; a `cordis.yml` cannot load them.
 - `@deepseek-ai/dsh-client-web` ([`packages/client/web/src/index.ts`](../packages/client/web/src/index.ts))
 - `@deepseek-ai/dsh-client-web-react` ([`packages/client/web-react/src/index.ts`](../packages/client/web-react/src/index.ts))
 - `@deepseek-ai/dsh-cmdline` ([`packages/boot/cmdline/src/index.ts`](../packages/boot/cmdline/src/index.ts))
+- `@deepseek-ai/dsh-codex` ([`packages/bundle/codex/src/index.ts`](../packages/bundle/codex/src/index.ts))
 - `@deepseek-ai/dsh-home-paths` ([`packages/util/home-paths/src/index.ts`](../packages/util/home-paths/src/index.ts))
 - `@deepseek-ai/dsh-hook-protocol` ([`packages/hooks/hook-protocol/src/index.ts`](../packages/hooks/hook-protocol/src/index.ts))
 - `@deepseek-ai/dsh-launch-environment` ([`packages/util/launch-environment/src/index.ts`](../packages/util/launch-environment/src/index.ts))
