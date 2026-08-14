@@ -1,0 +1,8 @@
+# Keyless Codex composition: the official Responses adapter on ctx.llm.
+# Login stays with `codex login`; this leaf only proves the route registers.
+
+- id: llm
+  name: '@deepseek-ai/dsh-llm'
+
+- id: llm-codex
+  name: '@deepseek-ai/dsh-llm-codex'

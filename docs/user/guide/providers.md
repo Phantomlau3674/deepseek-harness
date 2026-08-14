@@ -12,6 +12,19 @@ Open **Settings → Models**. The DeepSeek card exposes one API-key field; enter
 
 Keys are write-only. The page receives a redacted descriptor after saving, never the literal secret. The key is stored in `$DSH_HOME/.credentials.yaml`, while settings retain only its credential reference.
 
+## Configure OpenAI Codex
+
+Install the official Codex bundle into a profile, then run `codex login` so the Codex CLI writes `~/.codex/auth.json`:
+
+```sh
+dsh plugin --profile web add @deepseek-ai/dsh-codex
+codex login
+```
+
+The Models page then offers **OpenAI Codex** (`openai-codex`). The adapter refreshes that session file in place. An optional `CODEX_ACCESS_TOKEN` credential is a static override and is not refreshed. Do not also add a pi-ai `openai-codex` provider on the same profile.
+
+If the ChatGPT Codex backend rejects the harness `User-Agent`, set `originator` under `llm-codex:` in `$DSH_HOME/settings.yaml`. The adapter never replaces the harness `User-Agent`.
+
 ## Add a catalog provider
 
 Choose **Add provider**, select a provider such as Anthropic or OpenAI, enter its API key, and save. The installed catalog supplies the endpoint, protocol, and model list.
@@ -95,4 +108,4 @@ If a saved default names a provider that was deleted, the composer displays **Se
 
 ## Advanced configuration
 
-The generated [plugin configuration catalog](../../config-catalog.md) lists every supported field and default. The [`dsh-llm-pi-ai`](../../../packages/llm/llm-pi-ai/README.md) and [`dsh-llm-deepseek`](../../../packages/llm/llm-deepseek/README.md) references own direct `settings.yaml` configuration, catalog resolution, reasoning controls, credentials, and adapter errors.
+The generated [plugin configuration catalog](../../config-catalog.md) lists every supported field and default. The [`dsh-llm-pi-ai`](../../../packages/llm/llm-pi-ai/README.md), [`dsh-llm-deepseek`](../../../packages/llm/llm-deepseek/README.md), and [`dsh-llm-codex`](../../../packages/llm/llm-codex/README.md) references own direct `settings.yaml` configuration, catalog resolution, reasoning controls, credentials, and adapter errors.

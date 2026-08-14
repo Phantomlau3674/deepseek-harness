@@ -12,6 +12,19 @@
 
 密钥是只写的。保存后，页面只会收到脱敏描述符，永远不会收到明文密钥。密钥存储在 `$DSH_HOME/.credentials.yaml` 中，settings 只保留它的凭据引用。
 
+## 配置 OpenAI Codex
+
+把官方 Codex 组合包装进 profile，然后运行 `codex login`，让 Codex CLI 写入 `~/.codex/auth.json`：
+
+```sh
+dsh plugin --profile web add @deepseek-ai/dsh-codex
+codex login
+```
+
+之后 Models 页会提供 **OpenAI Codex**（`openai-codex`）。适配器就地刷新该会话文件。可选的 `CODEX_ACCESS_TOKEN` 凭据是静态覆盖，不会被刷新。不要在同一 profile 上再添加 pi-ai 的 `openai-codex` 提供方。
+
+如果 ChatGPT Codex 后端拒绝 harness 的 `User-Agent`，在 `$DSH_HOME/settings.yaml` 的 `llm-codex:` 下设置 `originator`。适配器不会替换 harness `User-Agent`。
+
 ## 添加目录提供方
 
 选择**添加提供方**，选取 Anthropic 或 OpenAI 等提供方，输入其 API 密钥并保存。已安装目录会提供端点、协议和模型列表。
@@ -95,4 +108,4 @@ llm-pi-ai:
 
 ## 进阶配置
 
-自动生成的[插件配置目录](../../config-catalog.md)列出所有受支持的字段与默认值。[`dsh-llm-pi-ai`](../../../packages/llm/llm-pi-ai/README.md) 和 [`dsh-llm-deepseek`](../../../packages/llm/llm-deepseek/README.md) 参考文档负责直接 `settings.yaml` 配置、目录解析、推理控制、凭据与适配器错误。
+自动生成的[插件配置目录](../../config-catalog.md)列出所有受支持的字段与默认值。[`dsh-llm-pi-ai`](../../../packages/llm/llm-pi-ai/README.md)、[`dsh-llm-deepseek`](../../../packages/llm/llm-deepseek/README.md) 和 [`dsh-llm-codex`](../../../packages/llm/llm-codex/README.md) 参考文档负责直接 `settings.yaml` 配置、目录解析、推理控制、凭据与适配器错误。

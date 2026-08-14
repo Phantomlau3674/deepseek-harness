@@ -1,0 +1,7 @@
+# The dsh-codex bundle patch: insert the official Codex Responses adapter.
+# Login stays with `codex login` writing ~/.codex/auth.json. Do not also
+# configure llm-pi-ai.providers.openai-codex on the same profile.
+
+- insert:
+    - id: llm-codex
+      name: '@deepseek-ai/dsh-llm-codex'
