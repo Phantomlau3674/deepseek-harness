@@ -26,7 +26,10 @@ afterEach(async () => {
   await Promise.all(homes.splice(0).map(dir => rm(dir, { recursive: true, force: true })))
 })
 
-async function authFile(tokens: { access_token: string; refresh_token: string }, extra: Record<string, unknown> = {}) {
+async function authFile(
+  tokens: { access_token: string; refresh_token: string; id_token?: string },
+  extra: Record<string, unknown> = {},
+) {
   const dir = await mkdtemp(join(tmpdir(), 'dsh-codex-auth-'))
   homes.push(dir)
   const path = join(dir, 'auth.json')
